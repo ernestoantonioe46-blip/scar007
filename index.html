@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCAR✓007 AI</title>
+<meta name="claude:search" content="Protótipo navegável da identidade visual do SCAR✓007 AI, uma app de criação com IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='%231f6bff' stroke-width='3'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E Mostra as oito páginas (início, imagens, vídeos, anime, vozes, biblioteca, perfil, administração) em preto, branco e azul com botões luminosos. Responsivo para telemóvel e computador.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#fff;--fg:#000;--fg-2:rgba(0,0,0,.68);--fg-3:rgba(0,0,0,.45);
+  --line:rgba(0,0,0,.14);--panel:rgba(0,0,0,.035);
+  --blue:#1f6bff;--blue-hi:#1558d6;--glow:rgba(31,107,255,.5);
+  --font:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font);
+  background-image:radial-gradient(60% 40% at 80% 0,rgba(31,107,255,.18),transparent 70%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.app{display:flex;flex-direction:column;min-height:100vh}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:4px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:8px;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--blue);box-shadow:0 0 18px var(--glow);display:grid;place-items:center}
+nav a{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--fg-2);text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px;transition:background .2s,color .2s}
+nav a:hover{color:var(--fg);background:var(--panel)}
+nav a.on{color:var(--fg);background:rgba(31,107,255,.16);box-shadow:inset 0 0 0 1px rgba(77,141,255,.5)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{flex:1;padding:24px 16px 48px;max-width:1000px;width:100%;margin:0 auto}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:17px;margin:28px 0 12px}
+p.lead{color:var(--fg-2);margin:0 0 20px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px var(--font);color:#fff;background:var(--blue);
+  padding:12px 20px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 0 22px var(--glow);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 0 34px var(--glow)}
+.btn.ghost{background:transparent;box-shadow:0 0 0 1px var(--line) inset;color:var(--fg)}
+.btn.ghost:hover{box-shadow:0 0 0 1px var(--blue-hi) inset}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+a.card:hover{border-color:var(--blue-hi);box-shadow:0 0 24px rgba(31,107,255,.25)}
+.card .ic{width:26px;height:26px;color:var(--blue-hi);margin-bottom:10px}
+.card b{display:block;margin-bottom:4px}.card span{color:var(--fg-2);font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13px;color:var(--fg-2)}
+textarea,input,select{background:#fff;color:#000;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px var(--font);width:100%}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--blue-hi);box-shadow:0 0 0 3px rgba(31,107,255,.25);outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--fg-2);padding:8px 14px;border-radius:999px;font:14px var(--font);cursor:pointer}
+.chip.on{color:#000;border-color:var(--blue-hi);background:rgba(31,107,255,.2)}
+.thumbs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue-hi);
+  background:linear-gradient(135deg,rgba(31,107,255,.28),rgba(255,255,255,0) 65%),#fff}
+.wave{display:flex;align-items:center;gap:3px;height:64px;margin:6px 0 16px}
+.wave i{flex:1;background:var(--blue);border-radius:3px;box-shadow:0 0 8px var(--glow);animation:w 1.4s ease-in-out infinite}
+@keyframes w{50%{transform:scaleY(.35)}}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table td,.table th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.table th{color:var(--fg-3);font-weight:600}
+.tag{padding:3px 10px;border-radius:999px;border:1px solid var(--blue-hi);color:var(--blue-hi);font-size:12px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);box-shadow:0 0 10px var(--glow)}
+.swatches{display:flex;gap:10px;margin-top:8px}
+.sw{flex:1;border-radius:14px;border:1px solid var(--line);padding:14px;font-size:13px}
+@media(min-width:900px){
+  .app{flex-direction:row}
+  nav{position:sticky;top:0;align-self:flex-start;height:100vh;flex-direction:column;align-items:stretch;width:250px;flex:none;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);padding:20px 14px}
+  .brand{margin:0 0 18px 6px}main{padding:40px}
+}
+.logo{font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--blue-hi);margin-bottom:14px;text-shadow:0 0 16px var(--glow)}
+#splash{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;transition:opacity .6s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash b{font-size:clamp(30px,9vw,56px);letter-spacing:-.02em;text-shadow:0 0 30px var(--glow),0 0 60px var(--glow)}
+#splash b em{font-style:normal;color:var(--blue-hi)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#authbox{margin-left:auto;display:flex;gap:8px;align-items:center}
+@media(min-width:900px){#authbox{margin:auto 0 0;flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div id="splash" role="img" aria-label="SCAR✓007 AI"><b>SCAR<em>✓</em>007 AI</b></div>
+<div class="app">
+<nav id="nav" aria-label="Menu principal"></nav>
+<main id="main"></main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+var P=function(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
+var I={
+home:P('<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'),
+img:P('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>'),
+vid:P('<rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/>'),
+ani:P('<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.5 7 18.5l1.4-5.7L4 9l5.8-.7z"/>'),
+mic:P('<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'),
+lib:P('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
+user:P('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+adm:P('<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+spark:P('<path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>')
+};
+var pages=[
+['inicio','Página inicial','home'],['imagens','Criador de imagens','img'],['videos','Criador de vídeos','vid'],
+['anime','Gerador de Anime','ani'],['vozes','Estúdio de vozes','mic'],['biblioteca','Minha biblioteca','lib'],
+['perfil','Perfil','user'],['admin','Painel administrativo','adm']];
+function chips(a){return '<div class="chips">'+a.map(function(x,i){return '<button class="chip'+(i?'':' on')+'">'+x+'</button>'}).join('')+'</div>'}
+function head(t,p){return '<h1>'+t+'</h1><p class="lead">'+p+'</p>'}
+function prompt(l,ph,extra,btn){return '<div class="field"><label for="pr">'+l+'</label><textarea id="pr" placeholder="'+ph+'"></textarea></div>'+extra+'<button class="btn" data-gen>'+I.spark+btn+'</button><div id="out" role="status" style="margin-top:14px;color:var(--fg-2)"></div>'}
+function thumbs(n,ic){var s='';for(var i=0;i<n;i++)s+='<div class="thumb">'+I[ic]+'</div>';return '<div class="thumbs">'+s+'</div>'}
+var V={
+inicio:function(){return '<div class="logo">SCAR✓007 AI</div>'+head('Crie imagens, vídeos, anime e vozes com IA','Descreva a ideia. O estúdio faz o resto.')+
+'<div class="row" style="margin-bottom:26px">'+(session?'<button class="btn" data-go="imagens">'+I.img+'Criar agora</button><button class="btn ghost" data-go="biblioteca">Ver biblioteca</button>':'<button class="btn" data-go="entrar">Entrar</button><button class="btn ghost" data-go="registo">Criar conta</button>')+'</div><div class="grid">'+
+[['imagens','Imagens','img','Texto para imagem em alta resolução.'],['videos','Vídeos','vid','Cenas e clipes a partir de uma frase.'],['anime','Anime','ani','Personagens e cenas em estilo anime.'],['vozes','Vozes','mic','Narração natural em vários idiomas.']].map(function(c){return '<a class="card" href="#'+c[0]+'">'+I[c[2]]+'<b>'+c[1]+'</b><span>'+c[3]+'</span></a>'}).join('')+'</div>'+
+'<h2>Criações recentes</h2>'+thumbs(6,'img')},
+imagens:function(){return head('Criador de imagens','Escreva o que quer ver e escolha o formato.')+chips(['Quadrado','Vertical','Horizontal'])+prompt('Descrição','Ex.: cidade futurista ao entardecer','<div class="row field"><div class="field"><label>Qualidade</label><select><option>Standard</option><option>Alta</option></select></div></div>','Gerar imagem')},
+videos:function(){return head('Criador de vídeos','Transforme uma descrição num clipe curto.')+chips(['5 segundos','10 segundos','15 segundos'])+prompt('Cena','Ex.: drone a sobrevoar uma montanha','','Gerar vídeo')},
+anime:function(){return head('Gerador de Anime','Crie personagens e cenas em estilo anime.')+chips(['Personagem','Cenário','Capa'])+prompt('Personagem ou cena','Ex.: samurai com espada de luz azul','','Gerar anime')},
+vozes:function(){var w='';for(var i=0;i<40;i++)w+='<i style="height:'+(20+Math.abs(Math.sin(i*1.7))*80)+'%;animation-delay:'+(i*.05)+'s"></i>';
+return head('Estúdio de vozes','Escreva o texto e escolha a voz.')+'<div class="wave" aria-hidden="true">'+w+'</div>'+chips(['Voz feminina','Voz masculina','Voz neutra'])+prompt('Texto','Escreva o que a voz deve dizer','','Gerar voz')},
+biblioteca:function(){return head('Minha biblioteca','Imagens, vídeos, anime e vozes criados no SCAR✓007 AI.')+chips(['Tudo','Imagens','Vídeos','Anime','Vozes'])+thumbs(12,'img')},
+perfil:function(){return head('Perfil','A sua conta SCAR✓007 AI e os seus créditos.')+
+'<div class="field"><label for="n">Nome</label><input id="n" autocomplete="name"></div><div class="field"><label for="e">Email</label><input id="e" type="email"></div><button class="btn" id="save">Guardar alterações</button><div id="msg" role="alert" style="margin:14px 0;font-size:14px"></div>'},
+admin:function(){return head('Painel administrativo','SCAR✓007 AI: utilizadores, criações e estado do sistema.')+'<div class="grid" style="margin-bottom:22px">'+
+[['Utilizadores','1 248'],['Criações hoje','3 912'],['Fila de geração','14']].map(function(s){return '<div class="card"><span>'+s[0]+'</span><b style="font-size:28px;margin-top:6px">'+s[1]+'</b></div>'}).join('')+'</div>'+
+'<div class="card" style="overflow-x:auto"><table class="table"><tr><th>Utilizador</th><th>Plano</th><th>Estado</th></tr><tr><td>Ana Silva</td><td>Pro</td><td><span class="tag">Ativo</span></td></tr><tr><td>Rui Costa</td><td>Gratuito</td><td><span class="tag">Ativo</span></td></tr><tr><td>Marta Lopes</td><td>Pro</td><td><span class="tag">Em revisão</span></td></tr></table></div>'+
+'<h2>Paleta oficial</h2><div class="swatches"><div class="sw" style="background:#000;color:#fff">Preto<br>#000000</div><div class="sw" style="background:#fff;color:#000">Branco<br>#FFFFFF</div><div class="sw" style="background:#1f6bff">Azul<br>#1F6BFF</div></div>'},
+entrar:function(){return af('Iniciar sessão','Entre na sua conta SCAR✓007 AI.',[['em','Email','email','email'],['pw','Palavra-passe','password','current-password']],'Iniciar sessão',lk('registo','Criar conta')+lk('recuperar','Esqueci a palavra-passe'))},
+registo:function(){return af('Criar conta','Registe-se para guardar os seus projetos.',[['nome','Nome completo','text','name'],['em','Email','email','email'],['pw','Palavra-passe (mínimo 8 caracteres)','password','new-password'],['pw2','Confirmar palavra-passe','password','new-password']],'Criar conta',lk('entrar','Já tenho conta: iniciar sessão'))},
+recuperar:function(){return af('Recuperar palavra-passe','Enviamos uma ligação para o seu email.',[['em','Email','email','email']],'Enviar ligação',lk('entrar','Voltar a iniciar sessão'))},
+novasenha:function(){return af('Nova palavra-passe','Escolha a sua nova palavra-passe.',[['pw','Nova palavra-passe (mínimo 8 caracteres)','password','new-password'],['pw2','Confirmar palavra-passe','password','new-password']],'Guardar nova palavra-passe','')}
+};
+function af(t,l,fs,btn,links){return head(t,l)+'<form id="f" novalidate style="max-width:420px">'+fs.map(function(f){return '<div class="field"><label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" type="'+f[2]+'" autocomplete="'+f[3]+'" required></div>'}).join('')+'<button class="btn" type="submit" style="width:100%;justify-content:center">'+btn+'</button><div id="msg" role="alert" style="margin:14px 0;min-height:22px;font-size:14px"></div></form><div class="row" style="max-width:420px;gap:6px">'+links+'</div>'}
+function lk(h,t){return '<a href="#'+h+'" style="color:var(--blue-hi);font-size:14px">'+t+'</a>'}
+var nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML='<div class="brand"><i>'+I.spark.replace('ic','ic" style="width:15px;height:15px;color:#fff')+'</i>SCAR✓007 AI</div>'+pages.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+I[p[2]]+p[1]+'</a>'}).join('');
+
+var C=window.SCAR_CONFIG||{};
+var sb=(window.supabase&&C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+var session=null,PUB=['inicio','entrar','registo','recuperar','novasenha'];
+function say(t,ok){var m=document.getElementById('msg');if(!m)return;m.textContent=t;m.style.color=ok?'var(--blue-hi)':'var(--fg)';m.style.fontWeight=ok?'600':'400'}
+function em(e){var m=(e&&e.message)||'';if(/Invalid login/i.test(m))return 'Email ou palavra-passe incorretos.';if(/not confirmed/i.test(m))return 'Confirme primeiro o seu email.';if(/rate limit|too many/i.test(m))return 'Demasiadas tentativas. Tente mais tarde.';if(/session/i.test(m))return 'Abra a ligação do email de recuperação.';return 'Erro: '+m}
+function fullName(u){return (u&&u.user_metadata&&u.user_metadata.full_name)||''}
+function authbox(){var b=document.getElementById('authbox');if(!b){b=document.createElement('div');b.id='authbox';nav.appendChild(b)}
+b.textContent='';
+function mk(t,c,fn){var x=document.createElement('button');x.className='btn '+c;x.textContent=t;x.style.padding='9px 14px';x.addEventListener('click',fn);b.appendChild(x)}
+if(session){var s=document.createElement('span');s.style.cssText='font-size:13px;color:var(--fg-2)';s.textContent=fullName(session.user)||session.user.email;b.appendChild(s);mk('Sair','ghost',function(){sb.auth.signOut()})}
+else{mk('Entrar','ghost',function(){location.hash='#entrar'});mk('Criar conta','',function(){location.hash='#registo'})}}
+function bind(k){
+if(k==='perfil'){var u=session&&session.user;if(!u)return;var n=document.getElementById('n'),e=document.getElementById('e');n.value=fullName(u);e.value=u.email||'';e.readOnly=true;
+document.getElementById('save').addEventListener('click',async function(){var r=await sb.auth.updateUser({data:{full_name:n.value.trim()}});if(r.error)say(em(r.error));else{session=(await sb.auth.getSession()).data.session;authbox();say('Alterações guardadas.',true)}});return}
+var f=document.getElementById('f');if(!f)return;
+f.addEventListener('submit',async function(ev){ev.preventDefault();
+var g=function(i){var x=document.getElementById(i);return x?x.value:''},email=g('em').trim(),pw=g('pw'),btn=f.querySelector('button');
+if(!sb){say('Falta configurar o config.js (ver README).');return}
+if(k!=='recuperar'&&!pw){say('Escreva a palavra-passe.');return}
+if(k==='registo'||k==='novasenha'){if(pw.length<8){say('A palavra-passe precisa de pelo menos 8 caracteres.');return}if(pw!==g('pw2')){say('As palavras-passe não coincidem.');return}}
+if(k==='registo'&&!g('nome').trim()){say('Escreva o nome completo.');return}
+btn.disabled=true;say('A processar…',true);
+try{var r;
+if(k==='entrar'){r=await sb.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error;session=r.data.session;location.hash='#inicio'}
+else if(k==='registo'){r=await sb.auth.signUp({email:email,password:pw,options:{data:{full_name:g('nome').trim()},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw r.error;
+if(r.data.session){session=r.data.session;location.hash='#inicio'}else{f.reset();say('Enviámos um email de confirmação para '+email+'. Abra a ligação para ativar a conta.',true)}}
+else if(k==='recuperar'){r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;say('Se o email existir, receberá uma ligação para criar nova palavra-passe.',true)}
+else if(k==='novasenha'){r=await sb.auth.updateUser({password:pw});if(r.error)throw r.error;say('Palavra-passe alterada.',true);setTimeout(function(){location.hash='#inicio'},1200)}
+}catch(err){say(em(err))}finally{btn.disabled=false}})}
+function route(){var k=(location.hash||'#inicio').slice(1);if(!V[k])k='inicio';
+if(!session&&PUB.indexOf(k)<0){location.hash='#entrar';return}
+main.innerHTML=V[k]();bind(k);authbox();
+if(!sb)main.insertAdjacentHTML('afterbegin','<div class="card" style="margin-bottom:16px"><b>Falta configurar o Supabase</b><span>Preencha o config.js (ver README).</span></div>');
+[].forEach.call(nav.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.p===k);if(a.dataset.p===k){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
+scrollTo(0,0)}
+main.addEventListener('click',function(e){
+var g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+var c=e.target.closest('.chip');if(c){[].forEach.call(c.parentNode.children,function(x){x.classList.remove('on')});c.classList.add('on');return}
+var b=e.target.closest('[data-gen]');if(b){var o=document.getElementById('out');o.textContent='Ainda não ligado a um serviço de IA (etapa 2).'}});
+addEventListener('hashchange',route);
+(async function(){
+if(sb){var r=await sb.auth.getSession();session=r.data.session;
+sb.auth.onAuthStateChange(function(ev,s){session=s;
+if(ev==='PASSWORD_RECOVERY'){location.hash='#novasenha';route()}
+else if(ev==='SIGNED_OUT'){location.hash='#entrar';route()}
+else if(ev==='SIGNED_IN'){authbox();if(['entrar','registo','recuperar'].indexOf((location.hash||'').slice(1))>=0)location.hash='#inicio'}
+else authbox()})}
+route()})();
+setTimeout(function(){document.getElementById('splash').classList.add('hide')},1400);
+</script>
+</body>
+</html>
